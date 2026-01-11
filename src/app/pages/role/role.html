@@ -1,0 +1,52 @@
+<div class="role-content">
+    <div class="header-container">
+        <h2 class="judul">Daftar Role</h2>
+    
+        <div class="header-actions">
+            <!-- Tambah Role -->
+            <button class="btn-add">
+                <i class="fas fa-plus"></i> Tambah Role
+            </button>
+    
+            <!-- Search -->
+            <div class="search-box">
+                <input type="text" placeholder="Cari role..." [(ngModel)]="searchText" (input)="filterRoles()" />
+            </div>
+        </div>
+    </div>
+
+
+    <div class="role">
+        <!-- Table Data -->
+        <table border="1" cellpadding="5">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Role Name</th>
+                    <th style="width: 120px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let role of filteredRoles">
+                    <td>{{ role.id }}</td>
+                    <td>{{ role.roleName }}</td>
+                    <td class="action-cell">
+                        <button class="btn-edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-delete btn-add" (click)="deleteRole(role.id)">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        <!-- Error -->
+        <div *ngIf="error" class="error">
+            {{ error }}
+        </div>
+
+    </div>
+</div>

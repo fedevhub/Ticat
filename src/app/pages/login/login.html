@@ -1,0 +1,49 @@
+<div class="auth-container">
+    <div class="auth-box">
+        <form class="form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-title"><span>login for continue</span></div>
+            <div class="title-2"><span>Welcome</span></div>
+
+            <div class="input-container">
+                <input type="email" formControlName="emailAddress" class="input-mail" placeholder="Email" />
+
+                <small class="error"
+                    *ngIf="loginForm.get('emailAddress')?.touched && loginForm.get('emailAddress')?.hasError('required')">
+                    Email is required
+                </small>
+
+                <small class="error"
+                    *ngIf="loginForm.get('emailAddress')?.touched && loginForm.get('emailAddress')?.hasError('email')">
+                    Please enter a valid email
+                </small>
+            </div>
+
+            <section class="bg-stars">
+                <span class="star"></span>
+                <span class="star"></span>
+                <span class="star"></span>
+                <span class="star"></span>
+            </section>
+
+            <div class="input-container">
+                <input type="password" formControlName="password" class="input-pwd" placeholder="Password" />
+
+                <small class="error"
+                    *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')">
+                    Password is required
+                </small>
+
+                <small class="error"
+                    *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.hasError('minlength')">
+                    Password must be at least 6 characters
+                </small>
+            </div>
+
+            <button class="submit" type="submit" [disabled]="loginForm.invalid">
+                <span class="sign-text">Login</span>
+            </button>
+
+        </form>
+    </div>
+</div>

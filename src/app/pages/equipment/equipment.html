@@ -1,0 +1,61 @@
+<div class="role-content">
+
+    <!-- HEADER -->
+    <div class="header-container">
+        <h2 class="judul">Daftar Equipment</h2>
+
+        <div class="header-actions">
+            <!-- Tambah Equipment -->
+            <button class="btn btn-primary btn-add">
+                + Tambah Equipment
+            </button>
+
+            <!-- Search -->
+            <div *ngIf="!loading && equipments.length > 0" class="search-box">
+                <input type="text" placeholder="Cari equipment..." [(ngModel)]="searchText"
+                    (input)="filterEquipment()" />
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="role">
+        <table>
+            <thead>
+                <tr>
+                    <th>Equipment Number</th>
+                    <th>Model Name</th>
+                    <th>Description</th>
+                    <th>Location</th>
+                    <th class="text-center">Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let equipment of filteredEquipment">
+                    <td>{{ equipment.equipment }}</td>
+                    <td>{{ equipment.modelName }}</td>
+                    <td>{{ equipment.description }}</td>
+                    <td>{{ equipment.location }}</td>
+                    <td class="action-cell">
+                        <button class="btn-edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ERROR -->
+        <div *ngIf="error" class="error">
+            {{ error }}
+        </div>
+
+        <div *ngIf="loading" class="loading-state">
+        </div>
+
+    </div>
+</div>

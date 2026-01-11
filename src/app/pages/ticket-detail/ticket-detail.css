@@ -1,0 +1,124 @@
+.ticket-detail-container {
+    width: 100%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    color: #fff;
+    background: rgba(30, 30, 30, 0.95);
+    min-height: 100vh;
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ticket-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6F00FF, #9d7aff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ticket-status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+    color: #fff;
+}
+
+.status-open {
+    background-color: #10b981;
+}
+
+.status-onprocess {
+    background-color: #f59e0b;
+}
+
+.status-reject {
+    background-color: #ef4444;
+}
+
+.status-close {
+    background-color: #6b7280;
+}
+
+.ticket-card {
+    background: rgba(67, 67, 67, 0.1);
+    backdrop-filter: blur(16px);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ticket-card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #6F00FF;
+}
+
+.ticket-card p {
+    margin: 4px 0;
+}
+
+.ticket-photo {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+.loading-state,
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    border-radius: 14px;
+    background: rgba(67, 67, 67, 0.08);
+    color: #fff;
+    font-weight: 500;
+}
+
+.loading-state::before {
+    content: "";
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-top: 3px solid #6F00FF;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .ticket-detail-container {
+        padding: 20px;
+    }
+
+    .ticket-card {
+        padding: 16px;
+    }
+
+    .ticket-photo {
+        max-width: 100%;
+    }
+}

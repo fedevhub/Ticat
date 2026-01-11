@@ -1,0 +1,62 @@
+<div class="role-content">
+
+    <!-- HEADER -->
+    <div class="header-container">
+        <h2 class="judul">Daftar User</h2>
+
+        <div class="header-actions">
+            <!-- Tambah User (kiri) -->
+            <button class="btn btn-primary btn-add" (click)="addUser()">
+                + Tambah User
+            </button>
+
+            <!-- Search (kanan) -->
+            <div *ngIf="!loading && users.length > 0" class="search-box">
+                <input type="text" placeholder="Cari user..." [(ngModel)]="searchText" (input)="filterUsers()" />
+            </div>
+        </div>
+    </div>
+
+
+    <!-- CONTENT -->
+    <div class="role">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Email Address</th>
+                    <th>Full Name</th>
+                    <th>Company Name</th>
+                    <th>Phone Number</th>
+                    <th>Role</th>
+                    <th class="text-center">Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let user of filteredUsers">
+                    <td>{{ user.emailAddress }}</td>
+                    <td>{{ user.fullName }}</td>
+                    <td>{{ user.companyName }}</td>
+                    <td>{{ user.telp }}</td>
+                    <td>{{ user.roleName }}</td>
+                    <td class="action-cell">
+                        <button class="btn-edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-delete btn-add" (click)="deleteUser(user.id)">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div *ngIf="error" class="error">
+            {{ error }}
+        </div>
+
+        <div *ngIf="loading" class="loading-state">
+        </div>
+    </div>
+</div>

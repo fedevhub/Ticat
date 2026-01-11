@@ -1,0 +1,322 @@
+/* =========================
+   LAYOUT
+========================= */
+.role-content {
+    margin: 10px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.judul {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+    background: linear-gradient(135deg, #6F00FF, #9d7aff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* =========================
+   BUTTON ADD
+========================= */
+.btn-add {
+    background: linear-gradient(135deg, #6F00FF, #9d7aff);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 28px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(111, 0, 255, 0.35);
+    transition: all 0.25s ease;
+}
+
+.btn-add:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(111, 0, 255, 0.45);
+}
+
+/* =========================
+   SEARCH
+========================= */
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    width: 250px;
+    height: 44px;
+    padding: 12px 44px 12px 18px;
+    border-radius: 30px;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transition: all 0.25s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    width: 270px;
+    border-color: #6F00FF;
+    box-shadow: 0 0 0 3px rgba(111, 0, 255, 0.35);
+}
+
+.search-box::after {
+    content: "🔍";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.7;
+}
+
+/* =========================
+   STATUS FILTER
+========================= */
+.status-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.status-filter button {
+    padding: 10px 40px;
+    border-radius: 28px;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.status-filter button.active {
+    background: linear-gradient(135deg, #6F00FF, #9d7aff);
+    box-shadow: 0 6px 18px rgba(111, 0, 255, 0.35);
+}
+
+/* =========================
+   TICKET TABLE WRAPPER
+========================= */
+.ticket-content {
+    background: rgba(105, 105, 105, 0.1);
+    backdrop-filter: blur(16px);
+    border-radius: 22px;
+    padding: 22px;
+    color: #fff;
+    overflow-x: auto;
+    /* scroll horizontal jika tabel terlalu lebar */
+}
+
+.ticket-table-wrapper {
+    min-width: 930px;
+}
+
+.ticket-table-wrapper table {
+    width: 100%;
+    table-layout: fixed;
+    /* penting supaya width kolom berlaku */
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(67, 67, 67, 0.08);
+}
+
+.ticket-table-wrapper thead {
+    background: linear-gradient(135deg, #6F00FF, #8a2be2);
+}
+
+.ticket-table-wrapper th,
+.ticket-table-wrapper td {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Lebar tiap kolom */
+.ticket-table-wrapper th:nth-child(1),
+.ticket-table-wrapper td:nth-child(1) {
+    width: 50px;
+}
+
+/* No */
+.ticket-table-wrapper th:nth-child(2),
+.ticket-table-wrapper td:nth-child(2) {
+    width: 120px;
+}
+
+/* Request No */
+.ticket-table-wrapper th:nth-child(3),
+.ticket-table-wrapper td:nth-child(3) {
+    width: 300px;
+}
+
+/* Description */
+.ticket-table-wrapper th:nth-child(4),
+.ticket-table-wrapper td:nth-child(4) {
+    width: 120px;
+}
+
+/* Status */
+.ticket-table-wrapper th:nth-child(5),
+.ticket-table-wrapper td:nth-child(5) {
+    width: 150px;
+}
+
+/* Created */
+.ticket-table-wrapper th:nth-child(6),
+.ticket-table-wrapper td:nth-child(6) {
+    width: 80px;
+}
+
+/* Action */
+
+/* Hover row */
+.ticket-table-wrapper tbody tr {
+    transition: background 0.2s ease;
+}
+
+.ticket-table-wrapper tbody tr:hover {
+    background: rgba(111, 0, 255, 0.1);
+}
+
+/* =========================
+   STATUS BADGES
+========================= */
+.ticket-status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+    color: #fff;
+}
+
+.status-open {
+    background-color: #10b981;
+}
+
+.status-onprocess {
+    background-color: #f59e0b;
+}
+
+.status-reject {
+    background-color: #ef4444;
+}
+
+.status-close {
+    background-color: #6b7280;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+.action-cell {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-view {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: rgba(33, 150, 243, 0.18);
+    color: #64b5f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-view:hover {
+    background: linear-gradient(135deg, #2196f3, #64b5f6);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(33, 150, 243, 0.4);
+}
+
+/* =========================
+   EMPTY & LOADING STATE
+========================= */
+.empty-state,
+.loading-state {
+    text-align: center;
+    padding: 60px 20px;
+    border-radius: 14px;
+    background: rgba(67, 67, 67, 0.08);
+    color: #fff;
+    font-weight: 500;
+}
+
+.empty-state .icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+.loading-state::before {
+    content: "";
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-top: 3px solid #6F00FF;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .ticket-content {
+        padding: 16px;
+    }
+
+    .ticket-table-wrapper table th,
+    .ticket-table-wrapper table td {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+
+    .status-filter button {
+        width: 100%;
+    }
+}

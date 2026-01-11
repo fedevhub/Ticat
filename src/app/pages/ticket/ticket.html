@@ -1,0 +1,71 @@
+<div class="role-content">
+    <div class="header-container">
+        <h2 class="judul">Daftar Ticket</h2>
+    
+        <div class="header-actions">
+            <!-- Tambah Equipment -->
+            <button class="btn btn-primary btn-add">
+                + Tambah Ticket
+            </button>
+    
+            <!-- Search -->
+            <div *ngIf="!loading && tickets.length > 0" class="search-box">
+                <input type="text" placeholder="Cari..." [(ngModel)]="searchText" (input)="filterTicket()" />
+            </div>
+        </div>
+    </div>
+    
+    
+    <!-- STATUS FILTER -->
+    <div class="status-filter">
+        <button (click)="filterByStatus('')" [class.active]="selectedStatus===''">All</button>
+        <button (click)="filterByStatus('Open')" [class.active]="selectedStatus==='Open'">Open</button>
+        <button (click)="filterByStatus('On Process')" [class.active]="selectedStatus==='On Process'">On Process</button>
+        <button (click)="filterByStatus('Reject')" [class.active]="selectedStatus==='Reject'">Reject</button>
+        <button (click)="filterByStatus('Close')" [class.active]="selectedStatus==='Close'">Close</button>
+    </div>
+    
+    <!-- TABLE WRAPPER -->
+    <div class="ticket-content">
+        <div class="ticket-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Request No</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let ticket of filteredTickets; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ ticket.requestNo }}</td>
+                        <td>{{ ticket.description }}</td>
+                        <td>
+                            <span class="ticket-status">
+                                {{ getStatusText(ticket.status) }}
+                            </span>
+                        </td>
+                        <td><small>{{ ticket.createdAt | date:'short' }}</small></td>
+                        <td class="action-cell">
+                            <button class="btn-view" (click)="viewDetail(ticket.id)">👁</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    
+        <!-- EMPTY STATE -->
+        <div *ngIf="!loading && filteredTickets.length === 0" class="empty-state">
+            <div class="icon">📋</div>
+            Tidak ada ticket
+        </div>
+    
+        <!-- LOADING STATE -->
+        <div *ngIf="loading" class="loading-state">
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="error">{{ error }}</div>
+
+<div *ngIf="ticket as t" class="ticket-detail-container">
+
+    <!-- Header -->
+    <div class="ticket-header">
+        <h2>Detail Ticket</h2>
+        <!-- <span class="ticket-status" [ngClass]="getStatusClass(t.status)">
+            {{ getStatusText }}
+        </span> -->
+    </div>
+
+    <!-- Awal Permintaan -->
+    <div class="ticket-card">
+        <h3>Awal Permintaan</h3>
+        <p>
+            <strong>Tanggal Permintaan:</strong>
+            {{ t.createdate | date:'dd/MM/yyyy HH:mm' }}
+        </p>
+    </div>
+
+    <!-- Daftar Permintaan -->
+    <div class="ticket-card">
+        <h3>Daftar Permintaan</h3>
+        <p><strong>No. Request:</strong> {{ t.requestNo }}</p>
+        <p><strong>EQ:</strong> {{ t.equipmentId }}</p>
+        <p><strong>Hasil:</strong> {{ t.description }}</p>
+
+        <ul>
+            <li *ngFor="let d of t.details">{{ d.service }}</li>
+        </ul>
+    </div>
+
+    <!-- Detail Penerima -->
+    <div class="ticket-card">
+        <h3>Detail Penerima</h3>
+        <p><strong>Nama Perusahaan:</strong> {{ t.user?.companyName || 'N/A' }}</p>
+        <p><strong>Nama Penerima:</strong> {{ t.user?.fullName || 'N/A' }}</p>
+        <p><strong>No Telepon:</strong> {{ t.user?.telp || 'N/A' }}</p>
+    </div>
+
+    <!-- Foto -->
+    <div class="ticket-card">
+        <h3>Foto</h3>
+        <img *ngIf="t.capture; else noPhoto" [src]="getCaptureUrl(t.capture)" class="ticket-photo" />
+        <ng-template #noPhoto>Tidak ada foto</ng-template>
+    </div>
+
+</div>

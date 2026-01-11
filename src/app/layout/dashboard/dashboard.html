@@ -1,0 +1,71 @@
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <p class="navbar-brand fw-bold mt-3" style="color: white; font-size: 1.55rem;"><i class="fas fa-cat me-2"></i>Ticat </p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a routerLink="/dashboard/home" routerLinkActive="active">
+                <i class="fas fa-home me-2"></i>Dashboard
+            </a>
+            <a routerLink="/dashboard/role" routerLinkActive="active">
+                <i class="fas fa-shield-alt me-2"></i>Role
+            </a>
+            <a routerLink="/dashboard/user" routerLinkActive="active">
+                <i class="fas fa-user me-2"></i>User
+            </a>
+            <a routerLink="/dashboard/equipment" routerLinkActive="active">
+                <i class="fas fa-cogs me-2"></i>Equipment
+            </a>
+            <a routerLink="/dashboard/ticket" routerLinkActive="active">
+                <i class="fas fa-ticket-alt me-2"></i>Ticket
+            </a>
+        </nav>
+
+        <a routerLink="/login" class="logout-btn">
+            <i class="fas fa-sign-out-alt me-2"></i>Logout
+        </a>
+    </aside>
+
+    <!-- MAIN -->
+    <section class="main-wrapper">
+
+        <!-- NAVBAR (FIXED) -->
+        <nav class="top-navbar">
+
+            <h3 class="page-title">{{ pageTitle }}</h3>
+
+            <div class="navbar-actions">
+
+                <!-- NOTIFICATION -->
+                <div class="notification">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">0</span>
+                </div>
+
+                <!-- PROFILE -->
+                <div class="profile-wrapper">
+                    <button type="button" class="profile-btn" (click)="toggleProfile($event)">
+                        <i class="fas fa-user-circle"></i>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                
+                    <!-- DROPDOWN -->
+                    <div class="profile-dropdown" *ngIf="showProfile">
+                        <a routerLink="/dashboard/user" class="dropdown-item">Account</a>
+                        <a routerLink="/login" class="dropdown-item logout">Logout</a>
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <router-outlet></router-outlet>
+        </main>
+
+    </section>
+</div>

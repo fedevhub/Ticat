@@ -1,0 +1,7 @@
+<div class="edit-role">
+    <form [formGroup]="form" (ngSubmit)="save()">
+        <input formControlName="roleName">
+        <input formControlName="description">
+        <button type="submit">Update</button>
+    </form>
+</div>
